@@ -11,11 +11,10 @@ android {
         applicationId = "app.mlbblimiter"
         minSdk = 30
         targetSdk = 34
-        // Each GitHub build gets the next number, so Droid-ify sees every build as an update.
-        // Each GitHub build gets the next number, so Obtainium and Android see it as an update.
-        val build = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInt()
-        versionCode = build
-        versionName = "1.$build"
+        // versionCode: GitHub's run number, which only goes up, so every release installs as an
+        // update. versionName: the release tag without its "v" (tag v1.5 -> 1.5), set by the workflow.
+        versionCode = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInt()
+        versionName = System.getenv("VERSION_NAME") ?: "dev"
 
         // Both phones are 64-bit ARM. Leaving out ML Kit's OCR engine for the other CPU types
         // makes the APK several MB smaller.

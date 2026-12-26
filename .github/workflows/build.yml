@@ -1,9 +1,15 @@
 name: Build APK
 
+# Pushing to main only builds the app, as a check that nothing's broken (no release, no update).
+# Pushing a version tag such as v1.5 builds it and publishes release v1.5, which Obtainium installs.
 on:
   workflow_dispatch:
   push:
     branches: [main]
+    tags: ['v*']
+    paths-ignore:
+      - 'README.md'
+      - 'docs/**'
 
 # Needed to create releases.
 permissions:
@@ -40,19 +46,33 @@ jobs:
           gradle-version: 8.7
 
       - name: Build release APK
-        run: gradle assembleRelease --no-daemon
+        env:
+          # On a version tag, the app's version is the tag (v1.5 -> 1.5); otherwise "dev".
+          VERSION_NAME: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || 'dev' }}
+        run: |
+          VERSION_NAME="${VERSION_NAME#v}" gradle assembleRelease --no-daemon
 
-      # Obtainium watches this repo's releases and installs the APK attached to the newest one.
+      # Every build's APK can be downloaded from the run's page, for testing before a release.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mlbb-limiter-apk
+          path: app/build/outputs/apk/release/app-release.apk
+
+      # Only for version tags. Works whether the tag was pushed with git or made with the
+      # "Draft a new release" form on GitHub (then the APK is added to that release).
       - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          VERSION="1.$GITHUB_RUN_NUMBER"
-          APK="mlbb-limiter-$VERSION.apk"
+          TAG="$GITHUB_REF_NAME"
+          APK="mlbb-limiter-${TAG#v}.apk"
           cp app/build/outputs/apk/release/app-release.apk "$APK"
-          gh release create "v$VERSION" "$APK" \
-            --title "MLBB Limiter $VERSION" \
-            --notes "$(git log -1 --pretty=%s)"
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" "$APK" --clobber
+          else
+            gh release create "$TAG" "$APK" --title "MLBB Limiter ${TAG#v}" --generate-notes
+          fi
 
       - name: Clean up signing key
         if: always()

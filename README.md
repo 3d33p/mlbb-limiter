@@ -1,15 +1,21 @@
+<div align="center">
+
+<img src="docs/icon.png" width="112" alt="MLBB Limiter icon">
+
 # MLBB Limiter
 
-<img src="docs/icon.png" width="96" align="right" alt="">
+Limits how many Mobile Legends matches you play each day.<br>
+The day runs from 6 AM to 6 AM.
 
-Limits how many Mobile Legends matches you play each day. The day runs from 6 AM to 6 AM.
+<br>
 
-<p>
-  <img src="docs/screenshots/1.png" width="23%" alt="Today tab">
-  <img src="docs/screenshots/2.png" width="23%" alt="Limits tab">
-  <img src="docs/screenshots/3.png" width="23%" alt="Setup tab">
-</p>
-<img src="docs/screenshots/4.png" width="70%" alt="Lock screen over the game">
+<img src="docs/screenshots/1.png" width="30%" alt="Today tab">&nbsp;
+<img src="docs/screenshots/2.png" width="30%" alt="Limits tab">&nbsp;
+<img src="docs/screenshots/3.png" width="30%" alt="Setup tab">
+
+<img src="docs/screenshots/4.png" width="92%" alt="Lock screen over the game">
+
+</div>
 
 ## Install and update with Obtainium
 [Obtainium](https://github.com/ImranR98/Obtainium) installs apps straight from their GitHub
@@ -79,8 +85,16 @@ once to start it again. The grant lasts until the app is uninstalled.
 On those phones it also helps to lock the app in the recent-apps screen and allow Autostart for it.
 
 ## Building
-Every push to `main` builds the release APK with GitHub Actions and publishes it as a GitHub
-release, which is what Obtainium picks up.
+Pushing to `main` builds the APK with GitHub Actions as a check (download it from the run's page
+to test it), but doesn't publish anything. Changes to only `README.md` or `docs/` don't build.
+
+To release a version, which Obtainium then offers as an update, tag it:
+
+    git tag v1.5
+    git push origin v1.5
+
+Or on GitHub: **Releases > Draft a new release**, type a new tag such as `v1.5`, and publish. The
+workflow builds the APK and attaches it to the release. The tag becomes the app's version name.
 
 The signing key isn't in the repo. The workflow needs one secret, `APK_KEYSTORE`: the base64 of a
 keystore with alias `androiddebugkey` and passwords `android` (`base64 -w0 your.keystore`).
