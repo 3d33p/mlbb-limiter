@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Main app: Material 3, follows the system light/dark setting -->
+    <style name="Theme.Limiter" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/brand_primary</item>
+        <item name="colorOnPrimary">@color/brand_on_primary</item>
+        <item name="colorPrimaryContainer">@color/brand_container</item>
+        <item name="colorOnPrimaryContainer">@color/brand_on_container</item>
+        <item name="colorSecondaryContainer">@color/brand_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/brand_on_secondary_container</item>
+        <item name="colorSurface">@color/brand_surface</item>
+        <item name="colorSurfaceContainerHigh">@color/brand_surface_high</item>
+        <item name="colorSurfaceContainerHighest">@color/brand_surface_highest</item>
+        <!-- follow the surface colour so dynamic colours reach the system bars too -->
+        <item name="android:statusBarColor">?attr/colorSurface</item>
+        <item name="android:navigationBarColor">?attr/colorSurface</item>
+    </style>
+
+    <!-- Lock screen drawn on top of the game: always dark -->
+    <style name="Theme.Limiter.Overlay" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/ov_primary</item>
+        <item name="colorOnPrimary">@color/ov_on_primary</item>
+        <item name="colorSecondaryContainer">@color/ov_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/ov_on_secondary_container</item>
+        <item name="colorSurface">@color/ov_surface</item>
+        <item name="colorSurfaceContainerHigh">@color/ov_surface_high</item>
+        <item name="colorSurfaceContainerHighest">@color/ov_surface_highest</item>
+    </style>
+
+</resources>

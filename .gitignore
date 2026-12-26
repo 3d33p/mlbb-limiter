@@ -1,0 +1,11 @@
+# Build output
+build/
+.gradle/
+local.properties
+
+# APK signing key: kept only locally and in the APK_KEYSTORE GitHub secret, never in git
+app/debug.keystore
+*.keystore
+*.p12
+secrets/
+fdroid-secrets/

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rounded card. Selected (tab or a granted setup row): filled with the accent container and a
+     bright accent border. Otherwise: dark surface with a subtle outline. Ripple when tappable. -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="?attr/colorControlHighlight">
+    <item android:id="@android:id/mask">
+        <shape android:shape="rectangle">
+            <corners android:radius="28dp" />
+            <solid android:color="#FFFFFFFF" />
+        </shape>
+    </item>
+    <item>
+        <selector>
+            <item android:state_selected="true">
+                <shape android:shape="rectangle">
+                    <corners android:radius="28dp" />
+                    <solid android:color="?attr/colorPrimaryContainer" />
+                    <stroke android:width="3dp" android:color="?attr/colorPrimary" />
+                </shape>
+            </item>
+            <item>
+                <shape android:shape="rectangle">
+                    <corners android:radius="28dp" />
+                    <solid android:color="?attr/colorSurfaceContainerLow" />
+                    <stroke android:width="2dp" android:color="?attr/colorOutlineVariant" />
+                </shape>
+            </item>
+        </selector>
+    </item>
+</ripple>

@@ -1,0 +1,59 @@
+name: Build APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+# Needed to create releases.
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+
+      # The runner image already ships the Android SDK, so no setup-android step is needed.
+      - name: Accept SDK licenses
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+
+      # The signing key isn't in the repo (it's public): it comes from a secret.
+      - name: Restore signing key
+        env:
+          APK_KEYSTORE: ${{ secrets.APK_KEYSTORE }}
+        run: |
+          if [ -z "$APK_KEYSTORE" ]; then
+            echo "::error::The APK_KEYSTORE secret is missing (Settings > Secrets and variables > Actions)."
+            exit 1
+          fi
+          echo "$APK_KEYSTORE" | base64 -d > app/debug.keystore
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.7
+
+      - name: Build release APK
+        run: gradle assembleRelease --no-daemon
+
+      # Obtainium watches this repo's releases and installs the APK attached to the newest one.
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="1.$GITHUB_RUN_NUMBER"
+          APK="mlbb-limiter-$VERSION.apk"
+          cp app/build/outputs/apk/release/app-release.apk "$APK"
+          gh release create "v$VERSION" "$APK" \
+            --title "MLBB Limiter $VERSION" \
+            --notes "$(git log -1 --pretty=%s)"
+
+      - name: Clean up signing key
+        if: always()
+        run: rm -f app/debug.keystore

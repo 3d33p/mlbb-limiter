@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#101B5C</color>
+
+    <color name="scrim">#D9000000</color>
+
+    <!-- light theme -->
+    <color name="brand_primary">#3447D1</color>
+    <color name="brand_on_primary">#FFFFFF</color>
+    <color name="brand_container">#DEE0FF</color>
+    <color name="brand_on_container">#00105B</color>
+    <color name="brand_secondary_container">#E0E3F7</color>
+    <color name="brand_on_secondary_container">#171B2C</color>
+    <color name="brand_surface">#FBF8FF</color>
+    <color name="brand_surface_high">#EBEAF4</color>
+    <color name="brand_surface_highest">#E5E4EF</color>
+
+    <!-- lock screen (always dark) -->
+    <color name="ov_primary">#B9C3FF</color>
+    <color name="ov_on_primary">#00218F</color>
+    <color name="ov_secondary_container">#424659</color>
+    <color name="ov_on_secondary_container">#DCE1F9</color>
+    <color name="ov_surface">#121318</color>
+    <color name="ov_surface_high">#1F2027</color>
+    <color name="ov_surface_highest">#2A2B33</color>
+</resources>

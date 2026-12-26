@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MLBB Limiter</string>
+    <string name="a11y_desc">Takes screenshots while Mobile Legends is open, only to spot the Victory or Defeat screen and count finished matches. Nothing is saved or sent anywhere.</string>
+</resources>
