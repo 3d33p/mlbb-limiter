@@ -15,6 +15,9 @@ The day runs from 6 AM to 6 AM.
 
 <img src="docs/screenshots/4.png" width="92%" alt="Lock screen over the game">
 
+<sub>Unofficial fan-made tool. Not affiliated with Moonton, Vizta Games or Mobile Legends. See the
+<a href="#disclaimer">disclaimer</a>.</sub>
+
 </div>
 
 ## Install and update with Obtainium
@@ -108,3 +111,25 @@ folder, let Gradle sync, then Build > Build APK(s).
 - Curfew start: `CURFEW_START_MIN` in `Prefs.kt` (30 = 12:30 AM). Day reset: `RESET_HOUR`.
 - Extra matches: `EXTRA_MATCHES` and `EXTRA_CUTOFF_MIN` (90 = 1:30 AM) in `Prefs.kt`.
 - Pause after a match: `QUIET_MS` in `Prefs.kt`.
+
+## Disclaimer
+MLBB Limiter is an independent, unofficial project made by a player for personal use. It is not
+affiliated with, endorsed, sponsored or approved by Moonton, Vizta Games, or the makers or
+publishers of Mobile Legends: Bang Bang or Moba Legends: 5v5!.
+
+"Mobile Legends", "Mobile Legends: Bang Bang", "MLBB" and "Moba Legends: 5v5!" are trademarks of
+their respective owners and are used here only to describe which game the app works with. The app
+doesn't modify, read the memory of or interact with the game: it only takes screenshots through
+Android's Accessibility service and shows its own screen on top. The screenshots in this README
+show the game only to illustrate the app.
+
+## License
+Copyright (C) 2026 3d33p
+
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU
+General Public License as published by the Free Software Foundation, either version 3 of the
+License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without
+even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+[LICENSE](LICENSE) file for the full text.
